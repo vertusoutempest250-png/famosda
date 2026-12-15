@@ -2,7 +2,7 @@
 const navbarNav = document.querySelector(".navbar-nav");
 const hamburger = document.querySelector("#hamburger-menu");
 
-//link kosong (href="#") jangan bikin halaman loncat ke atas
+
 document.querySelectorAll('a[href="#"]').forEach((link) => {
     link.addEventListener("click", (e) => e.preventDefault());
 });
@@ -19,7 +19,7 @@ document.addEventListener("click", function(e){
     }
 });
 
-//klik salah satu menu -> sidebar ikut menutup
+//klik salah satu menu ->
 navbarNav.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
         navbarNav.classList.remove("active");
@@ -101,7 +101,7 @@ function updateVolume() {
 }
 
 volInput.addEventListener('input', updateVolume);
-updateVolume(); // sinkronkan keadaan awal
+updateVolume(); 
 render();
 
 
@@ -219,48 +219,51 @@ render();
     card.dataset.i = i;
     const media = it.type === 'video'
       ? `<video src="${it.src}#t=0.5" preload="metadata" muted playsinline></video><i class="al-play"></i>`
-      : `<img src="${it.src}" alt="${it.title}">`;
+      : `<img src="${it.src}" alt="${it.title}" loading="lazy">`;
     card.innerHTML = `<span class="al-stem"></span><div class="al-thumb">${media}</div><figcaption class="al-cap">${it.title}</figcaption>`;
     track.appendChild(card);
   });
 
   // 2. Efek geser ke samping (hanya desktop)
-  const desktop = window.matchMedia('(min-width: 769px)'); 
-  let max = 0;
+    const desktop = window.matchMedia('(min-width: 769px)');
+    let max = 0;
+    let rafAlbum = 0;
 
-  function update() {
-    if (!desktop.matches) return;
-    const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (max || 1)));
-    track.style.transform = `translate3d(${-p * max}px, 0, 0)`;
-    bar.style.transform = `scaleX(${p})`;
-  }
-
-  function size() {
-    if (!desktop.matches) {
-      sec.style.height = '';
-      track.style.transform = '';
-      return;
+    function update() {
+  if (!desktop.matches) return;
+  const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (max || 1)));
+  track.style.transform = `translate3d(${-p * max}px, 0, 0)`;
+  bar.style.transform = `scaleX(${p})`;
     }
-    max = Math.max(0, track.scrollWidth - window.innerWidth);
-    sec.style.height = (max + window.innerHeight) + 'px';
+
+function scheduleUpdate() {
+  if (rafAlbum) return;
+  rafAlbum = requestAnimationFrame(() => {
+    rafAlbum = 0;
     update();
+  });
+}
+
+function size() {
+  if (!desktop.matches) {
+    sec.style.height = '';
+    track.style.transform = '';
+    return;
   }
+  max = Math.max(0, track.scrollWidth - window.innerWidth);
+  sec.style.height = (max + window.innerHeight) + 'px';
+  update();
+}
 
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', size);
-  window.addEventListener('load', size);
-  desktop.addEventListener('change', size);
-  size();
+if (window.lenis) {
+  window.lenis.on('scroll', scheduleUpdate);
+}
+window.addEventListener('scroll', scheduleUpdate, { passive: true });
+window.addEventListener('resize', size);
+window.addEventListener('load', size);
+desktop.addEventListener('change', size);
+size();
 
-  // geser dua jari ke samping di touchpad ikut menggerakkan album
-  window.addEventListener('wheel', (e) => {
-    if (!desktop.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-    const r = sec.getBoundingClientRect();
-    if (r.top <= 0 && r.bottom >= window.innerHeight) {
-      e.preventDefault();
-      window.scrollBy({ top: e.deltaX, behavior: 'instant' });
-    }
-  }, { passive: false });
 
   // 3. Popup foto/video
   const modal = document.getElementById('al-modal');

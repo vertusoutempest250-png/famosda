@@ -8,8 +8,10 @@
   if (window.Lenis) {
     const lenis = new Lenis({
       // geser ke samping dibiarkan untuk album (script.js)
-      virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaX) <= Math.abs(deltaY),
+      virtualScroll: ({ deltaX, deltaY }) =>
+        Math.abs(deltaX) <= Math.abs(deltaY),
     });
+    window.lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
