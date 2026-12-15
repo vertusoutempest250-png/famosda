@@ -31,7 +31,7 @@ navbarNav.querySelectorAll("a").forEach((link) => {
 const MAX_SONGS = 5; // maksimal 5 lagu
 
 const songs = [
-  { title: 'Ramai Sepi Bersama', artist: 'Hindia', src: 'music/Ramai sepi bersama - Hindia.m4a', cover: 'cover/ramai.jpg' },
+  { title: 'Forever Young', artist: 'Alphaville', src: 'music/Forever Young - Alphaville.m4a', cover: 'cover/forever.jpg' },
   { title: 'Ribuan memori', artist: 'Lomba Sihir', src: 'music/Ribuan memori - Lomba Sihir.mp3', cover: 'cover/ribuan.jpg' },
   { title: 'Tujuh Belas', artist: 'Tulus', src: 'music/Tujuh Belas - Tulus.m4a', cover: 'cover/tujuh.jpg' },
   { title: 'Teman Sejati', artist: 'HIVI!', src: 'music/Teman Sejati-HIVI!.m4a', cover: 'cover/teman.jpg' },
