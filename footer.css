@@ -1,0 +1,78 @@
+.ft { background: #3d3d3d; color: #faf2e6; text-align: left; padding: 48px max(24px, calc((100% - 1100px) / 2)) 24px; font-family: 'Poppins', sans-serif; }
+.ft-logo { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
+.ft-name { font-family: 'Archivo Black', sans-serif; font-style: italic; font-size: 30px; margin: 10px 0 0; }
+.ft-slogan { font-size: 14px; margin: 4px 0 0; opacity: .8; }
+.ft-class { font-size: 12px; margin: 2px 0 0; opacity: .6; }
+.ft-ig { display: inline-block; margin: 20px 0; padding: 8px 22px; border-radius: 99px; background: #fbbc05; color: #222; font-size: 13px; font-weight: 600; text-decoration: none; }
+.ft-bye { font-size: 14px; margin: 0; }
+.ft-credit { border-top: 1px solid rgba(250, 242, 230, .2); margin: 28px 0 0; padding-top: 18px; font-size: 12px; opacity: .75; }
+
+/* tulisan Famosda di samping logo */
+.ft-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.ft-name { font-family: 'Archivo Black', sans-serif; font-style: italic; font-size: 24px; margin: 10px 0 0; }
+.ft-slogan { margin-top: 12px; }
+
+/* copyright di tengah */
+.ft-credit { text-align: center; }
+.ft-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.ft-nav { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.ft-nav a { color: #faf2e6; font-size: 14px; text-decoration: none; opacity: .85; transition: color .2s, opacity .2s; }
+.ft-nav a:hover { color: #fbbc05; opacity: 1; }
+
+/* HP: menu turun ke bawah brand */
+
+.ft-main { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 32px; }
+
+.ft-nav { display: flex; flex-direction: column; align-items: center; justify-self: center; gap: 12px; }
+.ft-nav a { color: #faf2e6; font-size: 14px; text-decoration: none; opacity: .85; transition: color .2s, opacity .2s; }
+.ft-nav a:hover { color: #fbbc05; opacity: 1; }
+
+.ft-contrib { justify-self: end; text-align: right; }
+.ft-contrib-title { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #fbbc05; }
+.ft-contrib ul { list-style: none; margin: 0; padding: 0; }
+.ft-contrib li { font-size: 14px; opacity: .85; margin-bottom: 8px; }
+
+/* HP portrait: semua turun jadi satu kolom */
+@media (max-width: 640px) {
+  .ft-main { grid-template-columns: 1fr; gap: 24px; }
+  .ft-nav { flex-direction: row; flex-wrap: wrap; justify-self: start; gap: 10px 18px; }
+  .ft-contrib { justify-self: start; text-align: left; }
+}
+
+
+/* logo + nama sebaris */
+.ft-top { display: flex; align-items: center; gap: 10px; }
+.ft-top .ft-logo { width: 54px; height: 54px; flex-shrink: 0; }
+.ft-top .ft-name { margin: 0; font-size: 24px; white-space: nowrap; }
+
+/* baris sejajar antar kolom (HP landscape, tablet, desktop) */
+@media (min-width: 641px) {
+  .ft-main { --row: 46px; }
+
+  .ft-main .ft-brand { display: flex; flex-direction: column; align-items: flex-start; }
+  .ft-main .ft-brand > * { height: var(--row); margin: 0; display: flex; align-items: center; }
+  .ft-main .ft-brand .ft-ig { display: inline-flex; height: 36px; margin: calc((var(--row) - 36px) / 2) 0; padding: 0 22px; }
+
+  .ft-nav { gap: 0; }
+  .ft-nav a { display: flex; align-items: center; height: var(--row); }
+
+  .ft-contrib-title,
+  .ft-contrib li { display: flex; align-items: center; justify-content: flex-end; height: var(--row); margin: 0; }
+}
+
+
+/* ikon Instagram + nama akun */
+.ft-ig { display: inline-flex; align-items: center; gap: 8px; }
+.ft-ig svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* judul kolom menu, gayanya sama dengan Contributors */
+.ft-nav-title { margin: 0; font-size: 14px; font-weight: 600; color: #fbbc05; }
+
+@media (min-width: 641px) {
+  .ft-nav-title { display: flex; align-items: center; height: var(--row); }
+}
+
+/* HP portrait: judul satu baris penuh di atas link */
+@media (max-width: 640px) {
+  .ft-nav-title { flex: 0 0 100%; }
+}

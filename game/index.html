@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famosda Slide Puzzle</title>
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Famosda Slide Puzzle</h1>
+    <p class="subtitle">Susun angka dari 1 sampai 8 secara berurutan!</p>
+
+    <div class="game-container">
+        <div class="info-panel">
+            <div>Langkah: <span id="moves">0</span></div>
+            <div>Waktu: <span id="timer">0</span>s</div>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <div class="message" id="message"></div>
+        
+        <button class="btn" onclick="initGame()">Acak / Mulai Baru</button>
+    </div>
+
+    <!-- Menghubungkan ke file JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

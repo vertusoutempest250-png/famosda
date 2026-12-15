@@ -1,0 +1,93 @@
+
+/* ---------- Keyframes ---------- */
+@keyframes rise      { from { opacity: 0; translate: 0 28px; } }
+@keyframes fromLeft  { from { opacity: 0; translate: -48px 0; } }
+@keyframes fromRight { from { opacity: 0; translate: 48px 0; } }
+@keyframes pop       { from { opacity: 0; scale: .6; } }
+@keyframes drop      { from { opacity: 0; translate: 0 -12px; } }
+@keyframes dropIn    { from { opacity: 0; translate: 0 -100%; } }
+@keyframes letterUp  { from { opacity: 0; translate: 0 .6em; rotate: 8deg; } }
+@keyframes wave      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.08em); } }
+@keyframes nudge     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes hint      { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* ---------- Navbar ---------- */
+.navbar { animation: dropIn .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+.navbar .navbar-nav a {
+    animation: rise .6s ease backwards;
+    animation-delay: calc(.35s + var(--i, 0) * 80ms);
+}
+.navbar .navbar-nav a:hover { translate: 0 -2px; }
+
+.navbar .logo-text { transition: letter-spacing .3s ease, color .3s ease; }
+.navbar .logo:hover .logo-text { letter-spacing: .06em; color: var(--telur-color); }
+
+.navbar .navbar-extra a { display: inline-block; transition: scale .2s ease, color .3s ease; }
+.navbar .navbar-extra a:hover { scale: 1.15; }
+
+@keyframes fadeIn { from { opacity: 0; } }
+@media (max-width: 992px) {
+    .navbar { animation-name: fadeIn; }
+}
+
+/* kata judul section, digerakkan smooth.js */
+.kata { display: inline-block; translate: 0 var(--y, 0px); }
+
+/* ---------- Hero: judul muncul huruf per huruf ---------- */
+.w  { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; }
+
+/* sembunyikan judul */
+@media (scripting: enabled) {
+    .section-title:not(.split) { opacity: 0; }
+}
+
+.section-title .ch {
+    animation: letterUp .7s cubic-bezier(.2, .8, .2, 1) backwards;
+    animation-delay: calc(.15s + var(--i, 0) * 50ms);
+}
+
+/* kata "Famosda"*/
+.section-span .ch {
+    animation:
+        letterUp .7s cubic-bezier(.2, .8, .2, 1) backwards,
+        wave 2.8s ease-in-out infinite;
+    animation-delay:
+        calc(.15s + var(--i, 0) * 50ms),
+        calc(1.8s + var(--i, 0) * 110ms);
+}
+
+.section-description { animation: rise .9s ease 1.2s backwards; }
+
+.section .cta { animation: pop .6s cubic-bezier(.34, 1.56, .64, 1) 1.6s backwards; }
+.section .cta svg { animation: nudge 1.4s ease-in-out 2.4s infinite; }
+
+/* ---------- Muncul  ---------- */
+.reveal { opacity: 0; }
+.reveal.in {
+    opacity: 1;
+    animation: var(--a, rise) .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both;
+}
+
+/* ---------- Petunjuk "Tarik atau klik kartunya" berkedip pelan ---------- */
+.wali-hint { animation: hint 2.2s ease-in-out infinite; }
+
+/* ---------- Kotak musik: buka -> judul lagu masuk bergantian ---------- */
+.music-box:not([hidden]) { animation: drop .35s ease backwards; }
+
+.music-box:not([hidden]) .music-item {
+    animation: rise .45s ease backwards;
+    animation-delay: calc(.1s + var(--i, 0) * 70ms);
+}
+
+.music-item { transition: translate .2s ease; }
+.music-item:hover { translate: 0 -2px; }
+
+/* ---------- Hormati pengguna yang mematikan animasi ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famosda</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FEATHER ICONS  -->
+      <script src="https://unpkg.com/feather-icons"></script>
+
+
+    <!-- Lucide -->
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!--MY style -->
+    <link rel="stylesheet" href="style(1).css">
+    <link rel="stylesheet" href="footer.css">
+
+    <!-- Lanyard (React Bits) -->
+    <link rel="stylesheet" href="Lanyard.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+    <!-- animatiom -->
+     <link rel="stylesheet" href="animations.css">
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+        "three": "https://esm.sh/three@0.170.0"
+      }
+    }
+    </script>
+</head>
+<body>
+    
+  <!-- Navbar strart -->
+    <nav class="navbar">
+         <a href="#home" 
+         class="logo">
+        <span class="logo-avatar"> 
+          <img src="image/logo.jpg" alt="logo"></span>
+        <span class="logo-text">Famosda</span></a>
+
+          <div class="navbar-nav">
+            <a href="#home"><i data-feather="home"></i><span>Home</span></a>
+            <a href="#About"><i data-feather="info"></i><span>About Us</span></a>
+            <a href="#Wali"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4z"/><path d="M21 8v3.5"/><circle cx="12" cy="15" r="2.3"/><path d="M6 22c0-2.5 2.7-4 6-4s6 1.5 6 4"/></svg><span>Teacher</span></a>
+            <a href="#Siswa"><i data-feather="users"></i><span>Students</span></a>
+            <a href="#Album"><i data-feather="image"></i><span>Album</span></a>
+          </div>
+
+            <div class="navbar-extra">  
+                <a href="#music" id="music" title="lagu" aria-label="Lagu"><i data-feather="music"></i></a>
+                <a href="#games" id="game" title="Mini Games" aria-label="Mini Games"><i data-lucide="gamepad-2"></i></a>
+                <a href="#" id="hamburger-menu" title="menu" aria-label="Menu"><i data-feather="menu"></i></a>
+
+            </div>
+        
+
+        </nav> 
+
+
+
+  </div>
+
+
+        <div class="music-box" id="music-box" hidden>
+          <div class="music-head">
+            <h3>Playlist</h3>
+            <label class="music-vol">
+              <svg width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  
+                  <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+
+              
+                  <g class="vol-waves">
+                    <path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/>
+                  </g>
+
+                  <g class="vol-mute">
+                    <line x1="23" y1="9" x2="17" y2="15"/>
+                    <line x1="17" y1="9" x2="23" y2="15"/>
+                  </g>
+                </svg>
+              <input type="range" id="music-volume"  min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
+            </label>
+            <button id="music-close" aria-label="Tutup">X</button>
+            </div>
+            <ul class="music-list" id="music-list"></ul>
+          
+        </div>
+
+  <!-- Navbar end -->
+
+
+
+  <!-- Section start -->
+      <section id="home" class="section">
+      <main class="section-content">
+        <div class="container">
+          <h1 class="section-title">Welcome to <span class="section-span">Famosda</span></h1>
+          <p class="section-description">Executive People of Social Two</p>
+          <a href="#About" class="cta">Explore <i data-feather="arrow-down" aria-hidden="true"></i></a>
+        </div>
+      </main>
+      </section>
+  <!-- Section end -->
+      <!-- About Section start -->
+<section id="About" class="section-about">
+  <div class="container-about">
+    
+    <!-- Judul About Us dengan efek highlight blok warna -->
+    <div class="about-title-wrapper">
+      <h2 class="about-title">
+        <span class="highlight-1">About</span>
+        <span class="highlight-2">Us</span>
+      </h2>
+    </div>
+
+    <!-- Konten Utama (Foto Polaroid + Deskripsi) -->
+    <div class="about-body">
+      
+      <!-- Polaroid utama -->
+      <div class="polaroid-wrapper">
+        <div class="polaroid-frame">
+          <div class="pin">📌</div>
+          <img src="image/foto2.jpg" alt="About Us" class="about-image">
+        </div>
+
+        <div class="about-extra">
+          <figure class="mini-polaroid mini-polaroid--left">
+            <img src="image/foto3.jpg" alt="Mini Polaroid 1" loading="lazy">
+          </figure>
+          <figure class="mini-polaroid mini-polaroid--right">
+            <img src="image/foto4.jpg" alt="Mini Polaroid 2" loading="lazy">
+          </figure>
+        </div>
+      </div>
+
+      <!-- Teks Deskripsi -->
+       <div class="about-right">
+      <div class="about-text-container">
+        <div class="accent-line"></div>
+        <p class="about-description">
+          Famosda is a group of students who are active in social activities and have a strong sense of responsibility.
+            We are committed to making a positive impact in our community and beyond.
+        </p>
+      </div>
+
+          <div class="ig-box">
+                <a class="ig-link" href="https://www.instagram.com/famosda.__?hvrq=MWV3b2I2dmN3ZzBieg=="target="_blank" rel="noopener noreferrer" aria-label="Instagram Famosda">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    <span>Famosda._</span>
+                </a>
+          </div>
+      
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- About Section end -->
+
+
+    <!-- Wali Kelas Section start -->
+<section id="Wali" class="section-wali">
+  <div class="container-wali">
+
+    <div class="wali-title-wrapper">
+      <h2 class="wali-title">
+        <span class="highlight-1">Wali</span>
+        <span class="highlight-2">Kelas</span>
+      </h2>
+    </div>
+
+    <div class="wali-body">
+
+      <!-- Kiri: Lanyard -->
+      <div class="wali-lanyard-box">
+        <img class="wali-tokoh kiri bawah" src="gorbacvr.png" alt="sketsa mikhail">
+        <img class="wali-tokoh kanan bawah balik" src="truman.png" alt="sketsa truman">
+
+        <img class="wali-tokoh kiri tengah" src="ngodiem.png" alt="...">
+        <img class="wali-tokoh kanan tengah balik" src="hocimin.png" alt="...">
+
+        <img class="wali-tokoh kiri atas" src="sukarno.png" alt="...">
+        <img class="wali-tokoh kanan atas balik" src="suharto.png" alt="...">
+
+
+        <div id="lanyard-wali" class="wali-lanyard"></div>
+        <p class="wali-hint">Tarik atau klik kartunya</p>
+      </div>
+
+      <!-- Kanan: Info wali kelas -->
+      <div class="wali-info">
+        <span class="wali-chip">Wali Kelas</span>
+        <h3 class="wali-name">Bapak Uus Suryana, S.Pd</h3>
+
+        <div class="about-text-container">
+          <div class="accent-line"></div>
+          <p class="about-description">
+            Tulis profil singkat atau pesan dari wali kelas di sini.
+          </p>
+        </div>
+
+        <dl class="wali-detail">
+          <dt>Mengajar</dt><dd>Sejarah</dd>
+          <dt>Sejak</dt><dd>Tahun</dd>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Wali Kelas Section end -->
+
+
+
+<!-- Siswa Section start -->
+<section id="Siswa" class="sw-section">
+  <div class="sw-container">
+    <h2 class="sw-title"><span class="sw-hl1">Students</span></h2>
+
+    <label class="sw-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="sw-search" placeholder="Cari nama siswa…" aria-label="Cari nama siswa" autocomplete="off">
+    </label>
+
+    <div class="sw-view" id="sw-view">
+      <div class="sw-count"><b id="sw-n">01</b><span id="sw-tot"></span><i class="sw-bar"><u id="sw-bar"></u></i></div>
+
+      <div class="sw-hero">
+        <div class="sw-name" id="sw-name"><span class="sw-a" id="sw-a"></span><span class="sw-b" id="sw-b"></span></div>
+        <div class="sw-photo"><img id="sw-img" alt=""></div>
+      </div>
+
+      <div class="sw-side">
+        <span class="sw-tag" id="sw-no"></span>
+        <p>Siswa SMAN 1 Lakbok</p>
+        <div class="sw-extra">
+          <button class="sw-ex" type="button" data-k="0" aria-label="Perbesar foto tambahan 1"><img id="sw-e1" alt=""></button>
+          <button class="sw-ex" type="button" data-k="1" aria-label="Perbesar foto tambahan 2"><img id="sw-e2" alt=""></button>
+        </div>
+      </div>
+
+      <div class="sw-quote"><small>Kesan &amp; Pesan</small><p id="sw-q"></p></div>
+
+      <div class="sw-ctrl">
+        <button class="sw-arrow" id="sw-prev" type="button" aria-label="Siswa sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <small>Geser untuk siswa lain</small>
+        <button class="sw-arrow" id="sw-next" type="button" aria-label="Siswa berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <p class="sw-empty" id="sw-empty" hidden>Tidak ada siswa dengan nama itu. Coba ketik nama lain.</p>
+  </div>
+</section>
+
+<!-- Popup foto tambahan (desktop) -->
+<div class="sw-modal" id="sw-modal" hidden>
+  <button class="sw-close" id="sw-m-close" type="button" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <img id="sw-m-img" alt="">
+</div>
+<!-- Siswa Section end -->
+
+
+<!-- Album Section start -->
+<section id="Album" class="al-section">
+  <div class="al-pin">
+    <h2 class="al-title"><span class="al-hl1">Memori</span><span class="al-hl2">2023 - 2026</span></h2>
+    <div class="al-track" id="al-track"></div>
+    <div class="al-prog"><span>Scroll ke bawah untuk menggeser</span><i><b id="al-bar"></b></i></div>
+  </div>
+</section>
+
+<!-- Popup album -->
+<div class="al-modal" id="al-modal" hidden>
+  <div class="al-dialog" role="dialog" aria-modal="true" aria-label="Album">
+    <button class="al-close" id="al-close" type="button" aria-label="Tutup">&times;</button>
+    <div id="al-stage"></div>
+    <p id="al-capt"></p>
+  </div>
+</div>
+<!-- Album Section end -->
+
+
+
+    <!-- Footer start --->
+
+    <footer class="ft">
+    <div class="ft-main">
+
+    <!-- kiri -->
+    <div class="ft-brand">
+      <div class="ft-top">
+        <img class="ft-logo" src="image/logo.jpg" alt="Logo Famosda">
+        <p class="ft-name">Famosda</p>
+      </div>
+      <p class="ft-slogan">Executive People of Social Two</p>
+      <p class="ft-class">XII Social Science · 2023/2026</p>
+      <a class="ft-ig" href="https://www.instagram.com/famosda.__?hvrq=MWV3b2I2dmN3ZzBieg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram famosda._">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+  <span>@famosda._</span>
+</a>
+      <p class="ft-bye">Thank you for being together all this time.</p>
+    </div>
+
+    <!-- kanan -->
+    <nav class="ft-nav" aria-label="Footer">
+      <p class="ft-nav-title">Page</p>
+      <a href="#home">Home</a>
+      <a href="#About">About Us</a>
+      <a href="#Wali">Teacher</a>
+      <a href="#Siswa">Students</a>
+      <a href="#Album">Album</a>
+    </nav>
+
+
+        </nav>
+
+    <!-- kanan -->
+    <div class="ft-contrib">
+      <p class="ft-contrib-title">Contributors</p>
+      <ul>
+        <li>Alipuy Team</li>
+        <li>Claude AI</li>
+        <li>Gemini AI</li>
+      </ul>
+    </div>
+
+  </div>
+
+  </div>
+
+  <p class="ft-credit">&copy; 2026 Famosda · Developed by <strong>Alipuyyy Team</strong></p>
+</footer>
+<!-- Footer end -->
+
+    <!-- FEATHER ICONS END -->
+    <script>
+      feather.replace();
+      lucide.createIcons();
+    </script>
+
+    <!-- My Javascript -->
+     <script src="script.js"></script>
+     <script src="siswa.js"></script>
+
+    <!-- Lanyard: dirender -->
+    <script type="module">
+      import { createElement } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import Lanyard from './Lanyard.js';
+
+      const target = document.getElementById('lanyard-wali');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        createRoot(target).render(
+          createElement(Lanyard, {
+            frontImage: 'lanyard/card-front.png',   
+            backImage: 'lanyard/card-back.png',
+            strapImage: 'lanyard/band.jpeg',
+            finish: 'matte',
+            size: 0.5,
+            strapLength: 0.55,
+            metal: 'graphite'
+          })
+        );
+      }, { threshold: 0.2 });
+      observer.observe(target);
+    </script>
+
+    <script src="animations.js"></script>
+
+    <!-- GSAP + ScrollTrigger + Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="smooth.js"></script>
+    
+</body>
+</html>

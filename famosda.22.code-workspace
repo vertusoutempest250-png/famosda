@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../famosda.22"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "update famos",
+		"liveServer.settings.port": 5501
+	}
+}
